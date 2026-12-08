@@ -6,6 +6,12 @@ O sistema coleta as menções, classifica o sentimento, identifica assuntos em a
 
 > Projeto de TCC do curso de Desenvolvimento de Sistemas — SENAI.
 
+## Documentação técnica e funcional
+
+A documentação técnica e funcional completa do SISMO está disponível no Notion:
+
+[**Acessar documentação técnica e funcional do SISMO**](https://app.notion.com/p/Documenta-o-T-cnica-e-Funcional-SISMO-42b72223d84f8183afaff2c08cc313ca?source=copy_link)
+
 ![Visão geral do SISMO](docs/img/visao-geral.png)
 
 ## Funcionalidades
@@ -53,7 +59,17 @@ O sistema coleta as menções, classifica o sentimento, identifica assuntos em a
 
 ## Demonstração para Windows
 
-O repositório disponibiliza um pacote completo na página de [Releases](https://github.com/Noahzzxr/sismo/releases). O arquivo `sismo-windows.zip` já inclui o código, o ambiente Python, os modelos de linguagem, o banco de dados e um arquivo `.env` de demonstração.
+O repositório disponibiliza um pacote completo na página de [Releases](https://github.com/Noahzzxr/sismo/releases).
+
+O arquivo `sismo-windows.zip` já inclui:
+
+- Código-fonte do projeto.
+- Ambiente Python.
+- Modelos de linguagem.
+- Banco de dados com dados coletados.
+- Arquivo `.env` para demonstração.
+
+Para executar:
 
 1. Baixe o arquivo `.zip` na página de Releases.
 2. Extraia o conteúdo em uma pasta.
