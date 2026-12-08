@@ -1,81 +1,78 @@
 # SISMO — monitoramento de reputação de marcas
 
+[![Python](https://img.shields.io/badge/Python-3.12%20%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Docker](https://img.shields.io/badge/Docker-supported-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+
 O SISMO monitora menções a marcas no **Bluesky** e no **YouTube** para ajudar equipes a acompanhar a percepção do público e identificar crises de reputação.
 
 O sistema coleta as menções, classifica o sentimento, identifica assuntos em alta, calcula métricas de acompanhamento e envia alertas quando detecta alterações fora do padrão.
 
-> Projeto de TCC do curso de Desenvolvimento de Sistemas — SENAI.
+> Projeto acadêmico de TCC do curso de Desenvolvimento de Sistemas — SENAI.
 
-## Documentação técnica e funcional
+**Status:** projeto acadêmico com modo de demonstração e opções de execução local, Docker e Render.
 
-A documentação técnica e funcional completa do SISMO está disponível no Notion:
+## Acesso rápido
 
-[**Acessar documentação técnica e funcional do SISMO**](https://app.notion.com/p/Documenta-o-T-cnica-e-Funcional-SISMO-42b72223d84f8183afaff2c08cc313ca?source=copy_link)
+- [Documentação técnica e funcional](https://app.notion.com/p/Documenta-o-T-cnica-e-Funcional-SISMO-42b72223d84f8183afaff2c08cc313ca?source=copy_link)
+- [Guia de instalação](docs/instalacao.md)
+- [Guia de deploy](docs/deploy.md)
+- [Documentação da API](#documentação-da-api)
+- [Modo de demonstração](#modo-de-demonstração)
 
 ![Visão geral do SISMO](docs/img/visao-geral.png)
 
-## Funcionalidades
+## O que o SISMO faz
 
 ### Coleta de dados
 
-- Captura de publicações do Bluesky em tempo real por meio do Jetstream.
-- Busca periódica de conteúdos do Bluesky.
-- Coleta de comentários do YouTube.
-- Controle da cota diária da API do YouTube.
+- Captura publicações do Bluesky em tempo real por meio do Jetstream.
+- Executa buscas periódicas no Bluesky.
+- Coleta comentários do YouTube.
+- Controla a cota diária da YouTube Data API v3.
 
 ### Análise de conteúdo
 
-- Classificação de sentimento em português com o `pysentimiento`.
-- Métricas calculadas em janelas de 15 minutos.
-- Identificação de tópicos com TF-IDF e NMF.
-- Acompanhamento separado ou combinado por fonte.
+- Classifica o sentimento em português com `pysentimiento`.
+- Disponibiliza TextBlob como alternativa para ambientes com menos recursos.
+- Calcula métricas em janelas de 15 minutos.
+- Identifica tópicos com TF-IDF e NMF.
+- Permite analisar os dados de forma combinada ou separada por fonte.
 
 ### Detecção de crises
 
-- Índice de crise de 0 a 10.
-- Comparação com a linha de base do mesmo horário nos últimos 7 dias.
-- Detecção de crises no conjunto de dados e por rede social.
-- Identificação da origem da crise e de picos secundários.
-- Geração automática de relatórios.
-- Alertas por e-mail e na interface, sem notificações duplicadas.
+- Calcula um índice de crise de 0 a 10.
+- Compara os dados com a linha de base do mesmo horário nos últimos 7 dias.
+- Detecta crises no conjunto de dados e individualmente por rede social.
+- Identifica a origem da crise e eventuais picos secundários.
+- Gera relatórios automaticamente.
+- Envia alertas por e-mail e pela interface sem duplicidade.
 
 ### Painel de acompanhamento
 
-- Visões de Overview, Marcas, Tópicos, Crises, Comparativo e Relatórios.
+- Visões de Visão geral, Marcas, Tópicos, Crises, Comparativo e Relatórios.
 - Replay de crises para análise do histórico.
 - Exportação de relatórios para CSV e impressão em formato A4.
 - Filtros por marca, fonte e período.
 - Seleção de intervalos diretamente no gráfico.
 - Barra de comandos acessível pelo atalho `Ctrl + K`.
-- Temas claro e escuro.
+- Tema claro e escuro.
 - Interface adaptada para dispositivos móveis.
 
-### API e demonstração
+## Arquitetura
 
-- API REST documentada automaticamente com Swagger em `/api/docs/`.
-- Parâmetro `fonte` disponível nos endpoints de análise.
-- Modo demonstração com simulação de uma crise ao vivo.
-- Opção de carregar marcas fictícias com 30 dias de histórico.
-
-## Demonstração para Windows
-
-O repositório disponibiliza um pacote completo na página de [Releases](https://github.com/Noahzzxr/sismo/releases).
-
-O arquivo `sismo-windows.zip` já inclui:
-
-- Código-fonte do projeto.
-- Ambiente Python.
-- Modelos de linguagem.
-- Banco de dados com dados coletados.
-- Arquivo `.env` para demonstração.
-
-Para executar:
-
-1. Baixe o arquivo `.zip` na página de Releases.
-2. Extraia o conteúdo em uma pasta.
-3. Execute o arquivo `INICIAR.bat`.
-
-Para gerar um novo pacote a partir do ambiente local:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\empacotar_windows.ps1
+```mermaid
+flowchart LR
+    A[Bluesky / Jetstream] --> B[Coleta]
+    C[YouTube Data API] --> B
+    B --> D[Pipeline de processamento]
+    D --> E[Sentimento e tópicos]
+    D --> F[Métricas e linha de base]
+    F --> G[Detecção de crises]
+    E --> H[(PostgreSQL ou SQLite)]
+    F --> H
+    G --> H
+    H --> I[Dashboard Django]
+    H --> J[API REST]
+    G --> K[Alertas por e-mail]
+    I --> L[WebSocket em tempo real]
