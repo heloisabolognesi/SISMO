@@ -1,0 +1,57 @@
+# SISMO — stack completa.
+#   docker compose up --build
+#   docker compose exec web python manage.py createsuperuser
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: postgres://sismo:sismo@postgres:5432/sismo
+    REDIS_URL: redis://redis:6379/0
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  web:
+    <<: *app
+    command: sh -c "python manage.py migrate --noinput && daphne -b 0.0.0.0 -p 8000 sismo.asgi:application"
+    ports:
+      - "8000:8000"
+
+  worker:
+    <<: *app
+    command: celery -A sismo worker -l info --concurrency 2
+
+  beat:
+    <<: *app
+    command: celery -A sismo beat -l info
+
+  jetstream:
+    <<: *app
+    command: python manage.py run_jetstream
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sismo
+      POSTGRES_USER: sismo
+      POSTGRES_PASSWORD: sismo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sismo -d sismo"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:

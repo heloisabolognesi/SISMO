@@ -1,0 +1,27 @@
+[
+  {"model": "core.station", "fields": {
+    "name": "iFood", "slug": "ifood", "code": "01", "article": "o", "sector": "Delivery",
+    "terms": ["ifood", "i food"], "hashtags": ["#ifood"], "bluesky_handles": [], "youtube_channel_ids": [], "youtube_video_ids": [],
+    "languages": ["pt"], "active": true, "alert_z_threshold": 2.5, "alert_cooldown_minutes": 45, "alert_email": true, "alert_recipients": [],
+    "criado_em": "2026-11-30T12:00:00Z", "atualizado_em": "2026-11-30T12:00:00Z"}},
+  {"model": "core.station", "fields": {
+    "name": "Nubank", "slug": "nubank", "code": "02", "article": "o", "sector": "Banco digital",
+    "terms": ["nubank", "nu bank"], "hashtags": ["#nubank"], "bluesky_handles": [], "youtube_channel_ids": [], "youtube_video_ids": [],
+    "languages": ["pt"], "active": true, "alert_z_threshold": 2.8, "alert_cooldown_minutes": 60, "alert_email": true, "alert_recipients": [],
+    "criado_em": "2026-11-30T12:00:00Z", "atualizado_em": "2026-11-30T12:00:00Z"}},
+  {"model": "core.station", "fields": {
+    "name": "Correios", "slug": "correios", "code": "03", "article": "os", "sector": "Logística",
+    "terms": ["correios", "sedex"], "hashtags": ["#correios"], "bluesky_handles": [], "youtube_channel_ids": [], "youtube_video_ids": [],
+    "languages": ["pt"], "active": true, "alert_z_threshold": 2.5, "alert_cooldown_minutes": 60, "alert_email": true, "alert_recipients": [],
+    "criado_em": "2026-11-30T12:00:00Z", "atualizado_em": "2026-11-30T12:00:00Z"}},
+  {"model": "core.station", "fields": {
+    "name": "Pão Dourado", "slug": "pao-dourado", "code": "04", "article": "a", "sector": "Padarias (fictícia)",
+    "terms": ["pão dourado", "paodourado"], "hashtags": ["#paodourado"], "bluesky_handles": [], "youtube_channel_ids": [], "youtube_video_ids": [],
+    "languages": ["pt"], "active": true, "alert_z_threshold": 2.2, "alert_cooldown_minutes": 30, "alert_email": true, "alert_recipients": [],
+    "criado_em": "2026-11-30T12:00:00Z", "atualizado_em": "2026-11-30T12:00:00Z"}},
+  {"model": "core.station", "fields": {
+    "name": "VoaBem", "slug": "voabem", "code": "05", "article": "a", "sector": "Aviação (fictícia)",
+    "terms": ["voabem", "voa bem"], "hashtags": ["#voabem"], "bluesky_handles": [], "youtube_channel_ids": [], "youtube_video_ids": [],
+    "languages": ["pt"], "active": true, "alert_z_threshold": 2.5, "alert_cooldown_minutes": 60, "alert_email": true, "alert_recipients": [],
+    "criado_em": "2026-11-30T12:00:00Z", "atualizado_em": "2026-11-30T12:00:00Z"}}
+]

@@ -1,0 +1,59 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block titulo %}Marcas{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-tela">
+  <h1 class="titulo-tela">Marcas</h1>
+  <span class="secundario" data-resumo></span>
+  <span style="margin-left:auto"><button type="button" class="botao botao-primario" data-nova>Nova marca</button></span>
+</div>
+
+<section class="painel" aria-labelledby="t-marcas">
+  <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-marcas">Marcas monitoradas</h2>
+    <span class="acoes terciario" style="font-size:12px">Volume, % negativo e crises: últimos 7 e 30 dias · clique numa linha para editar</span></div>
+  <div class="painel-corpo" style="padding-top:8px"><div data-carregando class="carregando"></div><div data-tabela></div></div>
+</section>
+
+<section class="painel formulario" data-form-painel hidden aria-labelledby="t-form">
+  <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-form" data-form-titulo>Nova marca</h2>
+    <span class="acoes"><button type="button" class="botao botao-icone" data-fechar aria-label="Fechar formulário" data-icone="fechar"></button></span></div>
+  <form class="painel-corpo form-coluna" data-form novalidate>
+    <label>Nome<input class="entrada" name="nome" required autocomplete="off"></label>
+    <div class="form-linha">
+      <label>Código<input class="entrada" name="codigo" maxlength="2" inputmode="numeric"></label>
+      <label>Identificador<input class="entrada" name="slug" placeholder="gerado a partir do nome"></label>
+    </div>
+    <label>Termos monitorados<input class="entrada" name="termos" placeholder="separados por vírgula" required><small>Casados sem acento e como palavra inteira no Bluesky; usados na busca de vídeos do YouTube.</small></label>
+    <label>Hashtags<input class="entrada" name="hashtags" placeholder="#marca, #marcabr"></label>
+    <label>Perfis no Bluesky<input class="entrada" name="handles" placeholder="marca.bsky.social"></label>
+    <div class="form-linha">
+      <label>Canais do YouTube (ID)<input class="entrada" name="canais" placeholder="UC…"></label>
+      <label>Vídeos fixos do YouTube (ID)<input class="entrada" name="videos"></label>
+    </div>
+    <fieldset><legend>Idiomas</legend>
+      <label class="check"><input type="checkbox" name="idiomas" value="pt"> Português</label>
+      <label class="check"><input type="checkbox" name="idiomas" value="en"> Inglês</label>
+    </fieldset>
+    <label>Sensibilidade do alerta
+      <span class="form-linha" style="align-items:center">
+        <input type="range" name="sensibilidade" min="1.5" max="4" step="0.1" aria-describedby="sens-ajuda">
+        <span class="num" data-sens-valor style="min-width:56px"></span>
+      </span>
+      <small id="sens-ajuda" data-sens-ajuda aria-live="polite"></small>
+    </label>
+    <label>Intervalo mínimo entre crises (min)<input class="entrada" name="cooldown" type="number" min="5" max="1440"></label>
+    <label class="check"><input type="checkbox" name="ativa"> Coleta ativa</label>
+    <p class="form-erro" data-erro role="alert"></p>
+    <div class="form-acoes">
+      <button type="submit" class="botao botao-primario">Salvar</button>
+      <button type="button" class="botao" data-cancelar>Cancelar</button>
+      <span class="terciario" data-aviso-login style="font-size:12px"></span>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/app/paginas/marcas.js' %}"></script>
+{% endblock %}

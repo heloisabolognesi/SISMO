@@ -1,0 +1,59 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block titulo %}Visão geral{% endblock %}
+
+{% block conteudo %}
+<div class="faixa-alerta" data-crise-ativa hidden role="alert"></div>
+
+<div class="cabecalho-tela">
+  <h1 class="titulo-tela" data-titulo>Visão geral</h1>
+  <span class="secundario" data-subtitulo></span>
+  <span class="ritmo-yt" data-ritmo hidden></span>
+</div>
+
+<div data-kpis aria-label="Indicadores do período"></div>
+
+<section class="painel" aria-labelledby="t-volume">
+  <div class="painel-cabeca">
+    <h2 class="rotulo-secao" id="t-volume">Menções ao longo do tempo</h2>
+    <span class="acoes terciario" style="font-size:12px">Arraste no gráfico para filtrar a tela · <kbd>Esc</kbd> limpa</span>
+  </div>
+  <p class="narracao" data-narracao aria-live="polite">&nbsp;</p>
+  <div class="painel-corpo">
+    <div data-carregando class="carregando"></div>
+    <div data-unico>
+      <div data-serie-volume></div>
+      <div class="rotulo-secao" style="margin:12px 0 2px">Índice de crise</div>
+      <div data-serie-indice></div>
+    </div>
+    <div data-lado hidden>
+      <div data-par-volume></div>
+      <div class="rotulo-secao" style="margin:12px 0 2px">Índice de crise por rede</div>
+      <div data-par-indice></div>
+    </div>
+  </div>
+</section>
+
+<div class="grade-3-2">
+  <section class="painel" aria-labelledby="t-feed">
+    <div class="painel-cabeca">
+      <h2 class="rotulo-secao" id="t-feed">Feed</h2>
+      <span class="ao-vivo" data-feed-status><span class="ponto"></span><span>conectando</span></span>
+      <span class="acoes terciario" style="font-size:12px"><kbd>J</kbd> <kbd>K</kbd> navegar · <kbd>Enter</kbd> abrir post</span>
+    </div>
+    <div class="painel-corpo" style="padding-top:8px"><div data-lotes></div><div data-feed></div></div>
+  </section>
+  <section class="painel" aria-labelledby="t-topicos">
+    <div class="painel-cabeca">
+      <h2 class="rotulo-secao" id="t-topicos">Tópicos em alta</h2>
+      <span class="acoes"><a class="link-discreto" href="/topicos/" data-link-topicos style="font-size:12.5px">Ver todos</a></span>
+    </div>
+    <p class="narracao" data-narracao-topicos style="font-size:12.5px">&nbsp;</p>
+    <div class="painel-corpo tabela-compacta" style="padding-top:8px"><div data-topicos></div></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/app/paginas/visao.js' %}"></script>
+{% endblock %}

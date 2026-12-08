@@ -1,0 +1,33 @@
+SISMO - como rodar
+==================
+
+WINDOWS (64 bits) - nao precisa instalar nada
+  1. Extraia o .zip numa pasta (ex.: Documentos\sismo). Nao rode de dentro do .zip.
+  2. De dois cliques em INICIAR.bat.
+  3. O navegador abre em http://127.0.0.1:8000/
+  Para parar: feche as janelas pretas "SISMO".
+
+  Se o Windows mostrar "O Windows protegeu o computador":
+  clique em "Mais informacoes" > "Executar assim mesmo".
+
+  Sem internet: rode "INICIAR.bat --sem-coleta" (painel e analise funcionam,
+  so a coleta do Bluesky/YouTube fica parada).
+
+DEMONSTRACAO
+  De dois cliques em DEMONSTRACAO.bat:
+    1 cria marcas ficticias com 30 dias de historico;
+    2 simula uma crise ao vivo (com o INICIAR.bat aberto).
+
+LINUX / macOS
+  Precisa do Python 3.12 instalado e de internet na primeira vez:
+    sh iniciar.sh
+
+LOGIN
+  Admin: http://127.0.0.1:8000/admin/  (o usuario criado no computador original
+  vem junto no banco; para criar outro: python\python.exe manage.py createsuperuser)
+
+ATENCAO
+  O arquivo .env contem as chaves das APIs do YouTube e do Bluesky.
+  Nao publique esta pasta nem o .zip.
+
+Documentacao completa: README.md e pasta docs\.

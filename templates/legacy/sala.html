@@ -1,0 +1,93 @@
+{% extends "legacy/base.html" %}
+{% load static %}
+{% block titulo %}Sala do Sismógrafo{% endblock %}
+
+{% block conteudo %}
+<div data-sala>
+  {# --- Manchete + seletor de estação ------------------------------------ #}
+  <section class="grid grid-cols-12 gap-x-8 gap-y-6 pt-6 md:pt-8 pb-6 border-b border-tinta">
+    <div class="col-span-12 lg:col-span-9">
+      <p class="rotulo flex flex-wrap gap-x-3"><span class="plaqueta" data-estacao-codigo>Estação 01</span><span data-linha-manchete>Manchete automática · atualizada a cada 30 s</span></p>
+      <h1 class="font-display cond font-bold text-manchete mt-3 max-w-[18ch] lg:max-w-[22ch]" data-manchete aria-live="polite">&nbsp;</h1>
+      <p class="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-grafite" data-submanchete>&nbsp;</p>
+    </div>
+    <aside class="col-span-12 lg:col-span-3 flex flex-col items-start lg:items-end gap-2">
+      <span class="rotulo">Seletor de estação</span>
+      <div data-dial></div>
+    </aside>
+  </section>
+
+  {# --- Sismograma ------------------------------------------------------- #}
+  <section class="pt-5" aria-labelledby="t-sismograma">
+    <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 mb-2">
+      <h2 id="t-sismograma" class="font-display cond font-bold uppercase text-[22px] leading-none">Sismograma</h2>
+      <span class="rotulo" data-sismo-legenda>—</span>
+      <span class="ml-auto rotulo flex flex-wrap gap-x-4">
+        <span><span class="inline-block w-3 h-[2px] bg-cobalto align-middle mr-1"></span>positivo ↑</span>
+        <span><span class="inline-block w-3 h-[2px] bg-grafite align-middle mr-1"></span>neutro</span>
+        <span><span class="inline-block w-3 h-[2px] bg-sinal align-middle mr-1"></span>negativo ↓</span>
+        <span>amplitude = intensidade × engajamento</span>
+      </span>
+    </div>
+    <div class="registro furos border-y border-tinta bg-papel2 py-[14px]">
+      <span class="cruz c1"></span><span class="cruz c2"></span><span class="cruz c3"></span><span class="cruz c4"></span>
+      <div data-sismograma class="relative"></div>
+    </div>
+  </section>
+
+  {# --- Magnitude | Fita | Composição + Placas -------------------------- #}
+  <section class="grid grid-cols-12 gap-x-8 gap-y-10 pt-8">
+    <div class="col-span-12 md:col-span-6 lg:col-span-4 lg:border-r border-linha lg:pr-8">
+      <div class="flex items-baseline justify-between">
+        <h2 class="font-display cond font-bold uppercase text-[22px] leading-none">Magnitude atual</h2>
+        <span class="rotulo" data-janela-mag>janela 60 s · z vs. base</span>
+      </div>
+      <div class="flex items-end justify-between gap-4 mt-4">
+        <div>
+          <div class="font-display cond font-extrabold text-magnitude num" data-magnitude aria-live="off">0,0</div>
+          <p class="mt-3 font-display cond font-semibold uppercase text-[20px] tracking-wide" data-classe>—</p>
+          <dl class="mt-4 grid grid-cols-[auto_auto] gap-x-4 gap-y-1 font-mono text-[12px]">
+            <dt class="text-grafite">z-score</dt><dd class="num" data-z>—</dd>
+            <dt class="text-grafite">posts/min</dt><dd class="num" data-ppm>—</dd>
+            <dt class="text-grafite">negativos</dt><dd class="num" data-neg>—</dd>
+          </dl>
+        </div>
+        <div data-regua></div>
+      </div>
+      <div class="mt-6 border-t border-linha pt-3" data-abalo-painel hidden>
+        <p class="rotulo text-sinal">Abalo em curso</p>
+        <p class="font-display cond font-bold text-[22px] leading-tight mt-1" data-abalo-titulo></p>
+        <p class="font-mono text-[12px] text-grafite mt-1" data-abalo-meta></p>
+      </div>
+    </div>
+
+    <div class="col-span-12 md:col-span-6 lg:col-span-4">
+      <div class="flex items-baseline justify-between">
+        <h2 class="font-display cond font-bold uppercase text-[22px] leading-none">Fita de posts</h2>
+        <span class="rotulo"><span class="led led-vivo"></span> entrada contínua</span>
+      </div>
+      <ol class="mt-3 border-t border-tinta h-[460px] overflow-hidden relative" data-fita aria-live="off"
+          style="-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)"></ol>
+    </div>
+
+    <div class="col-span-12 lg:col-span-4 lg:border-l border-linha lg:pl-8">
+      <div class="flex items-baseline justify-between">
+        <h2 class="font-display cond font-bold uppercase text-[22px] leading-none">Composição · 24 h</h2>
+        <span class="rotulo num" data-comp-total>—</span>
+      </div>
+      <div class="mt-4" data-composicao></div>
+
+      <div class="flex items-baseline justify-between mt-10">
+        <h2 class="font-display cond font-bold uppercase text-[22px] leading-none">Placas em movimento</h2>
+        <a class="rotulo hover:text-tinta underline underline-offset-2" href="{% url 'dashboard:topicos' %}">ver placas</a>
+      </div>
+      <p class="rotulo mt-1">crescimento 24 h vs. média de 7 dias</p>
+      <ol class="mt-3 border-t border-tinta" data-placas></ol>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'legacy/js/paginas/sala.js' %}"></script>
+{% endblock %}

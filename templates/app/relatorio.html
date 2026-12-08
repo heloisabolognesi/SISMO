@@ -1,0 +1,62 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block titulo %}Relatório{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-tela nao-imprimir">
+  <h1 class="titulo-tela">Relatórios</h1>
+  <span class="secundario">Escolha marca, fonte e período na barra acima</span>
+  <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="botao" data-csv><span data-icone="download"></span>Exportar CSV</button>
+    <button type="button" class="botao botao-primario" data-imprimir>Imprimir / salvar PDF</button>
+  </span>
+</div>
+<div data-carregando class="carregando nao-imprimir"></div>
+
+<article class="relatorio" data-relatorio data-estacao="{{ estacao }}" hidden>
+  <header class="relatorio-capa">
+    <div class="relatorio-marca"><span data-icone="sismo"></span> SISMO · Relatório de reputação</div>
+    <h1 class="relatorio-titulo" data-r-titulo></h1>
+    <p class="secundario" data-r-periodo></p>
+  </header>
+
+  <section class="relatorio-secao">
+    <h2 class="rotulo-secao">Resumo do período</h2>
+    <div data-r-kpis></div>
+  </section>
+
+  <section class="relatorio-secao">
+    <h2 class="rotulo-secao">Conclusões</h2>
+    <ol class="relatorio-conclusoes" data-r-conclusoes></ol>
+  </section>
+
+  <section class="relatorio-secao quebra-ok">
+    <h2 class="rotulo-secao">Menções por sentimento</h2>
+    <div data-r-volume></div>
+    <div data-r-volume-par hidden></div>
+    <h2 class="rotulo-secao" style="margin-top:14px">Índice de crise</h2>
+    <div data-r-indice></div>
+  </section>
+
+  <section class="relatorio-secao" data-r-redes-secao hidden>
+    <h2 class="rotulo-secao">Bluesky × YouTube</h2>
+    <div data-r-redes></div>
+  </section>
+
+  <section class="relatorio-secao">
+    <h2 class="rotulo-secao">Crises no período</h2>
+    <div data-r-crises></div>
+  </section>
+
+  <section class="relatorio-secao">
+    <h2 class="rotulo-secao">Principais tópicos</h2>
+    <div data-r-topicos></div>
+  </section>
+
+  <footer class="relatorio-rodape" data-r-rodape></footer>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/app/paginas/relatorio.js' %}"></script>
+{% endblock %}

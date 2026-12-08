@@ -1,0 +1,80 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR" data-turno="papel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Sala do Sismógrafo{% endblock %} · SISMO</title>
+  <meta name="description" content="SISMO, sismógrafo da opinião pública.">
+  <meta name="sismo-fonte" content="{{ fonte_dados|default:'api' }}">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="sismo-usuario" content="{% if user.is_authenticated %}{{ user.get_username }}{% endif %}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121412'/%3E%3Cpath d='M2 17h7l3-9 4 16 3-12 2 5h9' fill='none' stroke='%23E2391C' stroke-width='2.4'/%3E%3C/svg%3E">
+  <script>
+    try { if (localStorage.getItem("sismo.turno") === "noite") document.documentElement.dataset.turno = "noite"; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'legacy/css/sismo.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block corpo_classe %}{% endblock %}">
+<div id="palco">
+  {% block cabecalho %}
+  <header class="px-4 md:px-8 pt-3 nao-imprimir" data-cabecalho>
+    {# Faixa do instrumento: identificação, data e status das fontes #}
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-tinta pb-2 font-mono text-rotulo uppercase">
+      <span class="plaqueta">SISMO-01</span>
+      <span class="text-grafite">{% now "l, j \d\e F \d\e Y" %}</span>
+      <span>Edição nº <span class="num">{% now "z" %}</span> · ao vivo <span class="num" data-relogio>--:--:--</span></span>
+      <span class="ml-auto flex flex-wrap items-center gap-x-5 gap-y-1">
+        <span><span class="led led-vivo" data-led-bluesky></span> Bluesky <span class="text-grafite" data-status-bluesky>ao vivo</span></span>
+        <span><span class="led led-ok" data-led-youtube></span> YouTube <span class="text-grafite">últ. coleta <span class="num" data-status-youtube>--:--</span></span></span>
+        <span title="Conexão do painel"><span class="led" data-led-conexao></span> Sinal <span class="text-grafite" data-status-conexao>simulador</span></span>
+      </span>
+    </div>
+
+    {# Cabeçalho de jornal #}
+    <div class="grid grid-cols-12 items-end gap-x-6 pt-3">
+      <a href="{% url 'dashboard:sala' %}" class="col-span-12 md:col-span-5 flex items-end gap-3 group" aria-label="SISMO, ir para a Sala do Sismógrafo">
+        <span class="font-display font-black cond-x leading-[0.78] text-[64px] md:text-[86px] tracking-[-0.02em]">SISMO</span>
+        <span class="pb-2 font-mono text-[11px] leading-tight text-grafite max-w-[11rem]">sismógrafo da<br>opinião pública</span>
+      </a>
+      <nav class="col-span-12 md:col-span-7 flex flex-wrap justify-start md:justify-end gap-x-5 font-display cond text-[15px] font-semibold uppercase" aria-label="Seções">
+        {% for chave, rotulo, url in secoes %}
+        <a class="secao-link" href="{{ url }}" {% if chave == secao %}aria-current="page"{% endif %}><span class="num text-[10px] text-grafite">{{ forloop.counter|stringformat:"02d" }}</span>{{ rotulo }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-5 border-t-[3px] border-double border-tinta mt-1 pt-1.5 pb-1 font-mono text-rotulo uppercase">
+      <span>Abalos ativos <span class="num text-sinal font-semibold" data-contador-abalos>0</span></span>
+      <span class="hidden sm:inline text-grafite">Registro contínuo · amostragem 15 min · fuso America/Sao_Paulo</span>
+      <span class="ml-auto flex items-center gap-2">
+        <span>Papel</span>
+        <button type="button" class="alavanca" role="switch" aria-checked="false" aria-label="Turno da noite" data-turno-alavanca><span></span></button>
+        <span>Noite</span>
+      </span>
+    </div>
+  </header>
+  {% endblock %}
+
+  <main id="conteudo" class="px-4 md:px-8 pb-16">
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="px-4 md:px-8 py-6 border-t border-linha font-mono text-rotulo uppercase text-grafite flex flex-wrap gap-x-6 gap-y-1 nao-imprimir">
+    <span>SISMO · Projeto Final · Desenvolvimento de Sistemas · SENAI</span>
+    <span>Fontes: Bluesky (AT Protocol) · YouTube Data API v3</span>
+    <span class="ml-auto">Autores anonimizados (SHA-256) · LGPD</span>
+  </footer>
+</div>
+
+<div id="carimbo-abalo" class="fixed inset-0 z-[70] pointer-events-none flex items-center justify-center" hidden aria-live="assertive"></div>
+<div id="dica" class="dica" hidden></div>
+
+<script src="{% static 'vendor/d3.min.js' %}"></script>
+<script type="module" src="{% static 'legacy/js/paginas/comum.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

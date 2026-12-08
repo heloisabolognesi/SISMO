@@ -1,0 +1,42 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block titulo %}Tópicos{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-tela">
+  <h1 class="titulo-tela" data-titulo>Tópicos</h1>
+  <span class="secundario" data-subtitulo></span>
+</div>
+
+<section class="painel" aria-labelledby="t-fluxo">
+  <div class="painel-cabeca">
+    <h2 class="rotulo-secao" id="t-fluxo">Fluxo de tópicos</h2>
+    <span class="acoes terciario" style="font-size:12px">Clique numa camada para focar · arraste para filtrar o período</span>
+  </div>
+  <p class="narracao" data-narracao aria-live="polite">&nbsp;</p>
+  <div class="painel-corpo"><div data-carregando class="carregando"></div><div data-fluxo></div><div data-fluxo-par hidden></div></div>
+</section>
+
+<div class="grade-3-2">
+  <section class="painel" aria-labelledby="t-tabela">
+    <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-tabela">Tópicos</h2>
+      <span class="acoes terciario" style="font-size:12px" data-janela-topicos></span></div>
+    <div class="painel-corpo" style="padding-top:8px"><div data-tabela></div></div>
+  </section>
+  <div style="display:grid;gap:var(--e4);align-content:start">
+    <section class="painel" aria-labelledby="t-mencoes">
+      <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-mencoes" data-titulo-mencoes>Menções do tópico</h2></div>
+      <div class="painel-corpo tabela-compacta" style="padding-top:8px"><div data-mencoes></div></div>
+    </section>
+    <section class="painel" aria-labelledby="t-hashtags">
+      <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-hashtags">Hashtags em ascensão</h2>
+        <span class="acoes terciario" style="font-size:12px">24 h vs. média de 7 dias</span></div>
+      <div class="painel-corpo tabela-compacta" style="padding-top:8px"><div data-hashtags></div></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/app/paginas/topicos.js' %}"></script>
+{% endblock %}

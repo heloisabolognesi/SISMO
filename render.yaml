@@ -1,0 +1,34 @@
+# Render Blueprint: hospedagem gratuita do SISMO (veja docs/deploy.md).
+# Deploy automático a cada push na main.
+services:
+  - type: web
+    name: sismo
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    plan: free
+    region: virginia
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /healthz
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: SENTIMENT_BACKEND
+        value: textblob
+      - key: SISMO_FONTE_DADOS
+        value: api
+      - key: QUAKE_PER_SOURCE
+        value: "True"
+      # Preenchidos na tela do Render ao criar (sync: false = segredo, fora do código).
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTHOR_HASH_SALT
+        sync: false
+      - key: BLUESKY_HANDLE
+        sync: false
+      - key: BLUESKY_APP_PASSWORD
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false

@@ -1,0 +1,43 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block titulo %}Comparativo{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-tela">
+  <h1 class="titulo-tela">Comparativo</h1>
+  <span class="secundario" data-subtitulo></span>
+</div>
+<div class="campo-filtro" style="flex-wrap:wrap">
+  <span class="rotulo-secao">Marcas (2 a 5)</span>
+  <div class="multi" data-marcas role="group" aria-label="Marcas comparadas"></div>
+  <span class="terciario" data-aviso-marcas style="font-size:12px" aria-live="polite"></span>
+</div>
+
+<section class="painel" aria-labelledby="t-multiplos">
+  <div class="painel-cabeca">
+    <h2 class="rotulo-secao" id="t-multiplos">Menções por sentimento</h2>
+    <span class="acoes terciario" style="font-size:12px">mesma escala em todas as marcas · arraste em qualquer uma para filtrar</span>
+  </div>
+  <p class="narracao" data-narracao aria-live="polite">&nbsp;</p>
+  <div class="painel-corpo"><div data-carregando class="carregando"></div><div data-multiplos class="multiplos"></div></div>
+</section>
+
+<div class="grade-telas">
+  <section class="painel" aria-labelledby="t-dispersao">
+    <div class="painel-cabeca">
+      <h2 class="rotulo-secao" id="t-dispersao">Sentimento × volume</h2>
+      <span class="acoes terciario" style="font-size:12px">média móvel de 3 dias · rastro de 7 dias · ponto maior = hoje</span>
+    </div>
+    <p class="narracao" data-narracao-dispersao>&nbsp;</p>
+    <div class="painel-corpo"><div data-dispersao></div></div>
+  </section>
+  <section class="painel" aria-labelledby="t-tabela">
+    <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-tabela">Comparação</h2></div>
+    <div class="painel-corpo tabela-compacta" style="padding-top:8px"><div data-tabela></div></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/app/paginas/comparativo.js' %}"></script>
+{% endblock %}

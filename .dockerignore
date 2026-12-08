@@ -1,0 +1,11 @@
+.venv
+.git
+node_modules
+staticfiles
+modelos
+dist
+db.sqlite3*
+.banco_local
+.env
+.pytest_cache
+**/__pycache__

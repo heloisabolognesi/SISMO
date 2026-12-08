@@ -1,0 +1,70 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block titulo %}Crise {{ abalo_id }}{% endblock %}
+
+{% block conteudo %}
+<div data-crise="{{ abalo_id }}" style="display:contents">
+  <div class="cabecalho-tela">
+    <a class="link-discreto" href="/abalos/" style="font-size:13px">← Crises</a>
+    <h1 class="titulo-tela" data-titulo>Crise {{ abalo_id }}</h1>
+    <span data-selo></span>
+    <span class="secundario" data-subtitulo></span>
+  </div>
+  <div data-carregando class="carregando"></div>
+  <div data-corpo hidden style="display:grid;gap:var(--e4)">
+    <div data-kpis></div>
+
+    <section class="painel" aria-labelledby="t-replay">
+      <div class="painel-cabeca">
+        <h2 class="rotulo-secao" id="t-replay">Replay da crise</h2>
+        <span class="acoes terciario" style="font-size:12px">1x = 1 min da crise por segundo · <kbd>Espaço</kbd> toca/pausa · Lado a lado (<kbd>4</kbd>) separa as redes</span>
+      </div>
+      <div class="painel-corpo" data-replay><div class="carregando"></div></div>
+    </section>
+
+    <section class="painel" aria-labelledby="t-curva">
+      <div class="painel-cabeca">
+        <h2 class="rotulo-secao" id="t-curva">Evolução da crise</h2>
+        <span class="acoes terciario" style="font-size:12px" data-curva-ajuda></span>
+      </div>
+      <p class="narracao" data-narracao aria-live="polite">&nbsp;</p>
+      <div class="painel-corpo">
+        <div data-curva-vol></div>
+        <div class="rotulo-secao" style="margin:12px 0 2px">% de menções negativas</div>
+        <div data-curva-neg></div>
+      </div>
+    </section>
+
+    <div class="grade-3-2">
+      <section class="painel" aria-labelledby="t-origem">
+        <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-origem">Origem da crise</h2>
+          <span class="acoes terciario" style="font-size:12px">posts de maior impacto (engajamento × intensidade)</span></div>
+        <div class="painel-corpo" style="padding-top:8px"><div data-origem></div></div>
+      </section>
+      <div style="display:grid;gap:var(--e4);align-content:start">
+        <section class="painel" aria-labelledby="t-relatorio">
+          <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-relatorio">Relatório</h2>
+            <span class="acoes terciario" style="font-size:12px">gerado a partir dos números</span></div>
+          <div class="painel-corpo texto-relatorio" data-relatorio></div>
+        </section>
+        <section class="painel" aria-labelledby="t-redes">
+          <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-redes">Participação por rede</h2></div>
+          <div class="painel-corpo" data-redes></div>
+        </section>
+        <section class="painel" aria-labelledby="t-topicos">
+          <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-topicos">Tópicos envolvidos</h2></div>
+          <div class="painel-corpo" data-topicos></div>
+        </section>
+        <section class="painel" aria-labelledby="t-picos">
+          <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-picos">Picos secundários</h2></div>
+          <div class="painel-corpo" data-picos></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/app/paginas/crise_detalhe.js' %}"></script>
+{% endblock %}

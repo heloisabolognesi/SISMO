@@ -1,0 +1,18 @@
+{% extends "legacy/base.html" %}
+{% load static %}
+{% block titulo %}Laudo · {{ estacao }}{% endblock %}
+
+{% block conteudo %}
+<div class="nao-imprimir flex flex-wrap items-end gap-x-8 gap-y-4 pt-6 pb-5 border-b border-tinta">
+  <div class="flex flex-col gap-1.5"><span class="rotulo">Estação</span><div data-teclas-estacao></div></div>
+  <div class="flex flex-col gap-1.5"><span class="rotulo">Período</span><div data-teclas-periodo></div></div>
+  <button type="button" class="botao botao-sinal ml-auto" onclick="window.print()">Imprimir laudo</button>
+</div>
+
+<article class="max-w-[1180px] mx-auto pt-8 print:pt-0" data-laudo data-estacao="{{ estacao }}">
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'legacy/js/paginas/laudo.js' %}"></script>
+{% endblock %}

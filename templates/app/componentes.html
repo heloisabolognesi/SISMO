@@ -1,0 +1,71 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block titulo %}Catálogo de componentes{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-tela">
+  <h1 class="titulo-tela">Catálogo de componentes</h1>
+  <span class="secundario">Só em DEBUG · dados sintéticos fixos · arraste num gráfico para ver as visões conectadas</span>
+</div>
+
+<section class="painel" aria-labelledby="t-tokens">
+  <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-tokens">Tokens</h2></div>
+  <div class="painel-corpo" style="display:grid;gap:16px">
+    <div class="catalogo-amostras" data-amostras></div>
+    <div style="display:grid;gap:6px">
+      <span class="titulo-tela">Título de tela · 20/600</span>
+      <span class="rotulo-secao">Rótulo de seção · 11 caixa alta</span>
+      <span style="font-size:14px">Corpo 14 · IBM Plex Sans. Menções negativas subiram 3,2x nas últimas 6 h.</span>
+      <span class="kpi-valor num">12.480 · 47,3% · 6,2</span>
+      <span class="num secundario">IBM Plex Mono tabular · 14:32:07 · 0123456789</span>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-kpis" style="display:grid;gap:8px">
+  <h2 class="rotulo-secao" id="t-kpis">KpiStrip · combinado e lado a lado</h2>
+  <div data-kpis></div>
+  <div data-kpis-lado></div>
+</section>
+
+<section class="painel" aria-labelledby="t-serie">
+  <div class="painel-cabeca">
+    <h2 class="rotulo-secao" id="t-serie">TimeSeries · volume por sentimento</h2>
+    <span class="acoes"><span class="rotulo-secao secundario">brush + mira sincronizada</span></span>
+  </div>
+  <p class="narracao" data-narracao>—</p>
+  <div class="painel-corpo"><div data-serie-volume></div><div data-serie-indice style="margin-top:8px"></div></div>
+</section>
+
+<div class="grade-2-1">
+  <section class="painel" aria-labelledby="t-redes">
+    <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-redes">Identificação das redes sem cor</h2></div>
+    <p class="narracao">Bluesky em linha contínua (●) e YouTube em linha tracejada (■): legível em P&amp;B e para daltônicos.</p>
+    <div class="painel-corpo"><div data-serie-redes></div></div>
+  </section>
+  <section class="painel" aria-labelledby="t-seg">
+    <div class="painel-cabeca"><h2 class="rotulo-secao" id="t-seg">Controles</h2></div>
+    <div class="painel-corpo" style="display:grid;gap:14px">
+      <div><span class="rotulo-secao">Botões</span><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+        <button class="botao">Secundário</button><button class="botao botao-primario">Primário</button>
+        <button class="botao botao-icone" aria-label="Exportar" data-icone="download"></button></div></div>
+      <div><span class="rotulo-secao">Chips</span><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+        <span class="chip">Marca: iFood <button aria-label="remover">×</button></span><span class="chip chip-neutro">Fonte: YouTube</span></div></div>
+      <div><span class="rotulo-secao">Sparklines</span><div style="display:flex;gap:16px;margin-top:6px;align-items:center" data-sparks></div></div>
+      <div><span class="rotulo-secao">Carregando</span><div class="carregando" style="margin-top:8px"></div></div>
+    </div>
+  </section>
+</div>
+
+<section class="painel" aria-labelledby="t-tabela">
+  <div class="painel-cabeca">
+    <h2 class="rotulo-secao" id="t-tabela">DataTable · feed</h2>
+    <span class="acoes"><button class="botao" data-novo-post>Simular post ao vivo</button></span>
+  </div>
+  <div class="painel-corpo" style="padding-top:8px"><div data-tabela></div></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/app/paginas/componentes.js' %}"></script>
+{% endblock %}

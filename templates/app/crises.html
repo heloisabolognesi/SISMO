@@ -1,0 +1,33 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block titulo %}Crises{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-tela">
+  <h1 class="titulo-tela" data-titulo>Crises</h1>
+  <span class="secundario" data-subtitulo></span>
+</div>
+
+<div data-kpis></div>
+
+<section class="painel" aria-labelledby="t-indice">
+  <div class="painel-cabeca">
+    <h2 class="rotulo-secao" id="t-indice">Índice de crise</h2>
+    <span class="acoes terciario" style="font-size:12px">Áreas sombreadas: crises registradas · arraste para filtrar a lista</span>
+  </div>
+  <p class="narracao" data-narracao aria-live="polite">&nbsp;</p>
+  <div class="painel-corpo"><div data-carregando class="carregando"></div><div data-serie></div><div data-serie-par hidden></div></div>
+</section>
+
+<section class="painel" aria-labelledby="t-lista">
+  <div class="painel-cabeca">
+    <h2 class="rotulo-secao" id="t-lista">Crises registradas</h2>
+    <span class="acoes"><div data-status></div></span>
+  </div>
+  <div class="painel-corpo" style="padding-top:8px"><div data-tabela></div></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/app/paginas/crises.js' %}"></script>
+{% endblock %}

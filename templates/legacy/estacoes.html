@@ -1,0 +1,80 @@
+{% extends "legacy/base.html" %}
+{% load static %}
+{% block titulo %}Estações{% endblock %}
+
+{% block conteudo %}
+<section class="grid grid-cols-12 gap-x-8 gap-y-4 pt-8 pb-6 border-b border-tinta">
+  <div class="col-span-12 md:col-span-8">
+    <p class="rotulo">Seção 02 · cadastro de instrumentos</p>
+    <h1 class="font-display cond font-bold text-manchete mt-2">Estações de registro</h1>
+    <p class="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-grafite">
+      Cada estação monitora uma marca: os termos, hashtags e perfis que a agulha escuta no Bluesky,
+      os canais e vídeos acompanhados no YouTube e a sensibilidade com que um abalo é declarado.
+    </p>
+  </div>
+  <div class="col-span-12 md:col-span-4 flex md:justify-end items-end gap-3">
+    <p class="rotulo num md:text-right" data-resumo>—</p>
+    <button type="button" class="botao botao-sinal" data-nova>+ Nova estação</button>
+  </div>
+</section>
+
+{# --- Formulário técnico ------------------------------------------------ #}
+<section class="py-8 border-b border-tinta" data-form-secao hidden>
+  <form class="registro max-w-5xl mx-auto border border-tinta bg-papel2 px-5 md:px-10 py-8" data-form novalidate>
+    <span class="cruz c1"></span><span class="cruz c2"></span><span class="cruz c3"></span><span class="cruz c4"></span>
+    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-tinta pb-2">
+      <h2 class="font-display cond font-bold uppercase text-[26px] leading-none" data-form-titulo>Ficha de cadastro de estação</h2>
+      <span class="rotulo">Formulário SISMO-F1 · preencha em letra de forma</span>
+    </div>
+
+    <div class="grid grid-cols-12 gap-x-8 gap-y-7 mt-7">
+      <label class="col-span-12 md:col-span-6"><span class="rotulo">01 · Nome da marca</span>
+        <input class="campo" name="nome" required placeholder="ex.: iFood"></label>
+      <label class="col-span-6 md:col-span-3"><span class="rotulo">02 · Código</span>
+        <input class="campo" name="codigo" maxlength="2" placeholder="06"></label>
+      <label class="col-span-6 md:col-span-3"><span class="rotulo">03 · Identificador (slug)</span>
+        <input class="campo" name="slug" placeholder="gerado do nome"></label>
+
+      <label class="col-span-12 md:col-span-6"><span class="rotulo">04 · Termos monitorados</span>
+        <input class="campo" name="termos" required placeholder="separe por vírgula"></label>
+      <label class="col-span-12 md:col-span-6"><span class="rotulo">05 · Hashtags</span>
+        <input class="campo" name="hashtags" placeholder="#marca, #marcabr"></label>
+
+      <label class="col-span-12 md:col-span-4"><span class="rotulo">06 · Perfis no Bluesky</span>
+        <input class="campo" name="handles" placeholder="marca.bsky.social"></label>
+      <label class="col-span-12 md:col-span-4"><span class="rotulo">07 · Canais do YouTube (ID)</span>
+        <input class="campo" name="canais" placeholder="UC…"></label>
+      <label class="col-span-12 md:col-span-4"><span class="rotulo">08 · Vídeos fixos (ID)</span>
+        <input class="campo" name="videos" placeholder="dQw4w9WgXcQ"></label>
+
+      <fieldset class="col-span-12 md:col-span-3"><legend class="rotulo">09 · Idiomas</legend>
+        <div class="flex gap-5 mt-2 font-mono text-[14px]">
+          <label class="flex items-center gap-2"><input type="checkbox" name="idiomas" value="pt" class="appearance-none w-4 h-4 border border-tinta checked:bg-tinta" checked> pt</label>
+          <label class="flex items-center gap-2"><input type="checkbox" name="idiomas" value="en" class="appearance-none w-4 h-4 border border-tinta checked:bg-tinta"> en</label>
+        </div>
+      </fieldset>
+      <label class="col-span-12 md:col-span-5"><span class="rotulo flex justify-between"><span>10 · Sensibilidade (limiar z)</span><span class="num text-tinta" data-sens-valor>2,5</span></span>
+        <input type="range" name="sensibilidade" min="1.5" max="4" step="0.1" value="2.5" class="w-full mt-2 accent-[rgb(var(--sinal))]">
+        <span class="regua-x block mt-0.5 opacity-60"></span>
+        <span class="flex justify-between font-mono text-[10px] text-grafite"><span>1,5 · sensível</span><span>4,0 · tolerante</span></span></label>
+      <label class="col-span-6 md:col-span-2"><span class="rotulo">11 · Cooldown (min)</span>
+        <input class="campo num" name="cooldown" type="number" min="5" max="720" value="45"></label>
+      <div class="col-span-6 md:col-span-2"><span class="rotulo block">12 · Ativa</span>
+        <button type="button" class="alavanca mt-2.5" role="switch" aria-checked="true" data-ativa><span></span></button></div>
+    </div>
+
+    <p class="mt-6 font-mono text-[11px] text-grafite" data-form-erro aria-live="polite"></p>
+    <div class="mt-6 pt-4 border-t border-tinta flex flex-wrap gap-3 items-center">
+      <button class="botao botao-sinal" type="submit">Registrar estação</button>
+      <button class="botao" type="button" data-cancelar>Cancelar</button>
+      <span class="ml-auto rotulo" data-form-aviso></span>
+    </div>
+  </form>
+</section>
+
+<ol class="divide-y divide-tinta border-b border-tinta" data-lista></ol>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'legacy/js/paginas/estacoes.js' %}"></script>
+{% endblock %}

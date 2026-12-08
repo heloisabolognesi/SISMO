@@ -1,0 +1,109 @@
+/*
+ * SISMO · design tokens do front de análise.
+ *
+ * Regras de uso:
+ * - --destaque (laranja-sinal) só em: período selecionado, item ativo, foco e indicador "ao vivo".
+ * - --neg / --neu / --pos só em dados de sentimento.
+ * - Redes sem depender de cor: Bluesky = linha contínua + ● ; YouTube = linha tracejada + ■.
+ * - Texto terciário (--texto-3) mantém contraste ≥ 4,5:1 nos dois temas (WCAG AA).
+ */
+:root {
+  color-scheme: light;
+
+  /* Superfícies */
+  --fundo: #F6F7F9;
+  --superficie: #FFFFFF;
+  --superficie-2: #F0F2F5;   /* hover de linha, áreas recuadas */
+  --borda: #E3E6EA;
+  --borda-forte: #CDD2D8;
+
+  /* Texto */
+  --texto: #111418;
+  --texto-2: #5A6270;
+  --texto-3: #6B7380;
+
+  /* Destaque único */
+  --destaque: #F25C05;
+  --destaque-suave: rgba(242, 92, 5, 0.10);
+  --destaque-texto: #B84300; /* versão AA para texto pequeno sobre fundo claro */
+
+  /* Sentimento */
+  --neg: #D1342B;
+  --neu: #8A919C;
+  --pos: #13825B;
+  --neg-suave: rgba(209, 52, 43, 0.14);
+  --pos-suave: rgba(19, 130, 91, 0.14);
+
+  /* Gráficos (neutros) */
+  --grafico-1: #111418;
+  --grafico-2: #5A6270;
+  --grafico-3: #A9AFB8;
+  --grafico-grade: #EDEFF2;
+  --crise-faixa: rgba(17, 20, 24, 0.06);
+
+  /* Tipografia */
+  --fonte: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --t-titulo: 20px;
+  --t-corpo: 13px;
+  --t-corpo-g: 14px;
+  --t-rotulo: 11px;
+  --t-kpi: 28px;
+
+  /* Espaçamento (escala de 4 px) */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 20px; --e6: 24px; --e8: 32px;
+
+  /* Forma */
+  --raio: 4px;
+  --linha-tabela: 36px;
+  --sombra-menu: 0 6px 24px rgba(17, 20, 24, 0.12), 0 1px 2px rgba(17, 20, 24, 0.08);
+
+  /* Movimento */
+  --dur: 160ms;
+  --curva: cubic-bezier(.2, .7, .2, 1);
+
+  /* Layout */
+  --lateral: 216px;
+  --lateral-recolhida: 56px;
+  --topo: 52px;
+}
+
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #0E1013;
+  --superficie: #15181C;
+  --superficie-2: #1C2025;
+  --borda: #262A30;
+  --borda-forte: #353A42;
+  --texto: #E7E9EC;
+  --texto-2: #9BA2AD;
+  --texto-3: #858D98;
+  --destaque: #F25C05;
+  --destaque-suave: rgba(242, 92, 5, 0.16);
+  --destaque-texto: #FF8A47;
+  --neg: #F0645B;
+  --neu: #9BA2AD;
+  --pos: #3DBE8B;
+  --neg-suave: rgba(240, 100, 91, 0.18);
+  --pos-suave: rgba(61, 190, 139, 0.18);
+  --grafico-1: #E7E9EC;
+  --grafico-2: #9BA2AD;
+  --grafico-3: #4A515B;
+  --grafico-grade: #1F2328;
+  --crise-faixa: rgba(231, 233, 236, 0.07);
+  --sombra-menu: 0 8px 28px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Modo apresentação: tudo um pouco maior para o projetor. */
+:root[data-apresentacao] {
+  --t-titulo: 26px;
+  --t-corpo: 15px;
+  --t-corpo-g: 16px;
+  --t-rotulo: 12.5px;
+  --t-kpi: 38px;
+  --linha-tabela: 42px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}

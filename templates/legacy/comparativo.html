@@ -1,0 +1,58 @@
+{% extends "legacy/base.html" %}
+{% load static %}
+{% block titulo %}Comparativo{% endblock %}
+
+{% block conteudo %}
+<section class="grid grid-cols-12 gap-x-8 gap-y-4 pt-8 pb-5 border-b border-tinta">
+  <div class="col-span-12 lg:col-span-6">
+    <p class="rotulo">Seção 05 · de 2 a 5 estações · 30 dias</p>
+    <h1 class="font-display cond font-bold text-manchete mt-2">Comparativo</h1>
+    <p class="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-grafite" data-resumo>&nbsp;</p>
+  </div>
+  <div class="col-span-12 lg:col-span-6 flex flex-col lg:items-end justify-end gap-2">
+    <span class="rotulo">Estações em comparação (mín. 2, máx. 5)</span>
+    <div data-teclas></div>
+  </div>
+</section>
+
+<section class="pt-6" aria-labelledby="t-sov">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 id="t-sov" class="font-display cond font-bold uppercase text-[24px] leading-none">Participação na conversa</h2>
+    <span class="rotulo">share of voice · janelas de 6 h · fluxo centralizado (streamgraph)</span>
+  </div>
+  <div class="mt-3" data-share-total></div>
+  <div class="registro mt-4 border-y border-tinta milimetrado">
+    <span class="cruz c1"></span><span class="cruz c2"></span><span class="cruz c3"></span><span class="cruz c4"></span>
+    <div data-stream class="relative"></div>
+  </div>
+</section>
+
+<section class="grid grid-cols-12 gap-x-8 gap-y-10 pt-10">
+  <div class="col-span-12 lg:col-span-5">
+    <div class="flex items-baseline justify-between border-b-2 border-tinta pb-2">
+      <h2 class="font-display cond font-bold uppercase text-[24px] leading-none">Sentimento médio</h2>
+      <span class="rotulo">score −1 a +1 · 30 dias</span>
+    </div>
+    <div data-sentimento></div>
+  </div>
+  <div class="col-span-12 lg:col-span-7">
+    <div class="flex items-baseline justify-between border-b-2 border-tinta pb-2">
+      <h2 class="font-display cond font-bold uppercase text-[24px] leading-none">Tópicos exclusivos e compartilhados</h2>
+      <span class="rotulo">■ termo presente nas placas da estação</span>
+    </div>
+    <div class="overflow-x-auto" data-matriz></div>
+  </div>
+</section>
+
+<section class="pt-12">
+  <div class="flex items-baseline justify-between border-b-[3px] border-double border-tinta pb-2">
+    <h2 class="font-display cond font-bold uppercase text-[28px] leading-none">Classificação geral</h2>
+    <span class="rotulo">ordenado por menções em 30 dias</span>
+  </div>
+  <div class="overflow-x-auto"><table class="w-full min-w-[760px]" data-ranking></table></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'legacy/js/paginas/comparativo.js' %}"></script>
+{% endblock %}

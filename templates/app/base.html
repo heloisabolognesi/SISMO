@@ -1,0 +1,54 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Visão geral{% endblock %} · SISMO</title>
+  <meta name="description" content="SISMO · monitoramento de reputação de marcas no Bluesky e no YouTube.">
+  <meta name="sismo-fonte" content="{{ fonte_dados|default:'api' }}">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="sismo-usuario" content="{% if user.is_authenticated %}{{ user.get_username }}{% endif %}">
+  <script>
+    // Tema antes da primeira pintura (sem flash).
+    try { if (localStorage.getItem("sismo.tema") === "escuro") document.documentElement.dataset.tema = "escuro"; } catch (e) {}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23111418'/%3E%3Cpath d='M1.5 8.5h2.3l1.4-4 2.2 8 1.8-6 1.2 2.5h4.1' fill='none' stroke='%23F25C05' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{% static 'vendor/fontes/plex.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app/componentes.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="app">
+  <aside class="lateral" aria-label="Navegação principal">
+    <div class="lateral-marca"><span data-icone="sismo"></span><span class="lateral-texto">SISMO</span></div>
+    <nav>
+      <ul class="nav">
+        {% for chave, rotulo, url, icone_nome in secoes_app %}
+        <li><a href="{{ url }}" {% if chave == secao %}aria-current="page"{% endif %} title="{{ rotulo }}"><span data-icone="{{ icone_nome }}"></span><span class="nav-texto">{{ rotulo }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="lateral-rodape">
+      <div class="status-fonte" data-status-bsky><span class="ponto"></span><b>BSKY</b><span class="lateral-texto">—</span></div>
+      <div class="status-fonte" data-status-yt><span class="ponto"></span><b>YT</b><span class="lateral-texto">—</span></div>
+      <div class="status-fonte" data-status-ws><span class="ponto"></span><b>WS</b><span class="lateral-texto">—</span></div>
+      <div class="lateral-acoes">
+        <button type="button" class="botao botao-icone" data-alternar-tema></button>
+        <button type="button" class="botao botao-icone" data-recolher aria-label="Recolher navegação"><span data-icone="recolher"></span></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="principal">
+    <header class="topo"><div data-filtros></div></header>
+    <main class="conteudo" id="conteudo" tabindex="-1">
+      {% block conteudo %}{% endblock %}
+    </main>
+  </div>
+</div>
+<script src="{% static 'vendor/d3.min.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
