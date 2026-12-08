@@ -1,123 +1,65 @@
 # SISMO — monitoramento de reputação de marcas
 
-O SISMO acompanha o que se diz sobre marcas no **Bluesky** e no **YouTube**:
+O SISMO monitora menções a marcas no **Bluesky** e no **YouTube** para ajudar equipes a acompanhar a percepção do público e identificar crises de reputação.
 
-- classifica o sentimento de cada menção;
-- descobre os assuntos em alta;
-- detecta **crises de reputação**, ou seja, picos anormais de volume ou de menções negativas;
-- avisa a equipe em tempo real, informando em qual rede a crise começou.
+O sistema coleta as menções, classifica o sentimento, identifica assuntos em alta, calcula métricas de acompanhamento e envia alertas quando detecta alterações fora do padrão.
 
-Projeto de TCC — SENAI.
+> Projeto de TCC do curso de Desenvolvimento de Sistemas — SENAI.
 
-![Visão geral](docs/img/visao-geral.png)
+![Visão geral do SISMO](docs/img/visao-geral.png)
 
-## O que faz
+## Funcionalidades
 
-- **Coleta:**
-  - Bluesky em tempo real (Jetstream) e por busca periódica;
-  - comentários do YouTube, com controle da cota diária da API.
-- **Análise:**
-  - sentimento com modelo treinado em português (pysentimiento);
-  - métricas em janelas de 15 min;
-  - tópicos com TF-IDF + NMF.
-- **Crises:**
-  - índice de 0 a 10 contra a linha de base do mesmo horário nos últimos 7 dias;
-  - detecção no total e por rede, com origem da crise e picos secundários;
-  - relatório automático;
-  - alertas por e-mail e na tela, sem duplicidade.
-- **Painel:**
-  - Visão geral, Marcas, Tópicos, Crises (com replay), Comparativo e Relatórios (impressão A4 e CSV);
-  - filtro por marca, fonte (Combinado · Bluesky · YouTube · Lado a lado) e período;
-  - seleção arrastando o gráfico;
-  - barra de comando (`Ctrl K`), tema claro e escuro, uso no celular.
-- **API REST** documentada em `/api/docs/` (Swagger), com o parâmetro `fonte` em todos os endpoints.
-- **Modo demonstração:** simulação de crise ao vivo em uma marca real (removível depois) e, opcionalmente, marcas fictícias com 30 dias de histórico.
+### Coleta de dados
 
-## Pacote completo para Windows (sem instalar nada)
+- Captura de publicações do Bluesky em tempo real por meio do Jetstream.
+- Busca periódica de conteúdos do Bluesky.
+- Coleta de comentários do YouTube.
+- Controle da cota diária da API do YouTube.
 
-Na página [Releases](https://github.com/Noahzzxr/sismo/releases) está o `sismo-windows.zip`, com tudo: código, `.env`, banco com os dados coletados, modelos de linguagem e Python embutido.
+### Análise de conteúdo
 
-1. Baixe e extraia o `.zip` numa pasta.
-2. Dê dois cliques em `INICIAR.bat`.
+- Classificação de sentimento em português com o `pysentimiento`.
+- Métricas calculadas em janelas de 15 minutos.
+- Identificação de tópicos com TF-IDF e NMF.
+- Acompanhamento separado ou combinado por fonte.
 
-Para gerar um pacote novo a partir do seu ambiente:
+### Detecção de crises
+
+- Índice de crise de 0 a 10.
+- Comparação com a linha de base do mesmo horário nos últimos 7 dias.
+- Detecção de crises no conjunto de dados e por rede social.
+- Identificação da origem da crise e de picos secundários.
+- Geração automática de relatórios.
+- Alertas por e-mail e na interface, sem notificações duplicadas.
+
+### Painel de acompanhamento
+
+- Visões de Overview, Marcas, Tópicos, Crises, Comparativo e Relatórios.
+- Replay de crises para análise do histórico.
+- Exportação de relatórios para CSV e impressão em formato A4.
+- Filtros por marca, fonte e período.
+- Seleção de intervalos diretamente no gráfico.
+- Barra de comandos acessível pelo atalho `Ctrl + K`.
+- Temas claro e escuro.
+- Interface adaptada para dispositivos móveis.
+
+### API e demonstração
+
+- API REST documentada automaticamente com Swagger em `/api/docs/`.
+- Parâmetro `fonte` disponível nos endpoints de análise.
+- Modo demonstração com simulação de uma crise ao vivo.
+- Opção de carregar marcas fictícias com 30 dias de histórico.
+
+## Demonstração para Windows
+
+O repositório disponibiliza um pacote completo na página de [Releases](https://github.com/Noahzzxr/sismo/releases). O arquivo `sismo-windows.zip` já inclui o código, o ambiente Python, os modelos de linguagem, o banco de dados e um arquivo `.env` de demonstração.
+
+1. Baixe o arquivo `.zip` na página de Releases.
+2. Extraia o conteúdo em uma pasta.
+3. Execute o arquivo `INICIAR.bat`.
+
+Para gerar um novo pacote a partir do ambiente local:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\empacotar_windows.ps1   # gera dist\sismo-windows.zip
-```
-
-## Rodar em 1 minuto (local, sem Docker)
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements.txt
-copy .env.example .env            # Linux/macOS: cp .env.example .env  — preencha as chaves
-python manage.py migrate
-python manage.py popular_demo     # dados de demonstração
-python manage.py runserver
-```
-
-Abra http://127.0.0.1:8000.
-
-Para coletar dados reais, rode também `python manage.py run_jetstream` e `python manage.py agenda_local`.
-
-Crise ao vivo para apresentação (em uma marca real, sem marcas fictícias), ou pelo menu do `DEMONSTRACAO.bat`:
-
-```bash
-python manage.py simular --estacao ifood --abalo-em 60s --fonte youtube
-python manage.py simular --limpar
-```
-
-Roteiro passo a passo: [docs/roteiro-apresentacao.md](docs/roteiro-apresentacao.md).
-
-Instruções completas, incluindo Docker: [docs/instalacao.md](docs/instalacao.md).
-
-## Testes
-
-```bash
-SENTIMENT_BACKEND=textblob python -m pytest -q
-```
-
-## Documentação
-
-| Documento | Conteúdo |
-|---|---|
-| [Requisitos](docs/requisitos.md) | Requisitos funcionais, não funcionais e regras de negócio |
-| [Modelo de dados](docs/der.md) | DER e observações sobre as tabelas |
-| [Casos de uso](docs/casos-de-uso.md) | Atores, diagrama e fluxos |
-| [Instalação](docs/instalacao.md) | Local, Docker, testes, problemas comuns |
-| [Supabase](docs/supabase.md) | Usar o PostgreSQL do Supabase e migrar os dados do SQLite |
-| [Guia do usuário](docs/guia-usuario.md) | Como usar cada tela, atalhos, acessibilidade |
-| [Justificativa técnica](docs/justificativa-tecnica.md) | Por que cada tecnologia e método |
-| [Contrato do front](docs/contrato-front.md) | Endpoints, eventos em tempo real e histórico de mudanças |
-
-## Tecnologias
-
-- **Back-end:** Python 3.12 ou 3.13, Django 5.2, Django REST Framework, drf-spectacular, Channels/Daphne, Celery.
-- **Banco e fila:** PostgreSQL (Supabase ou Docker) ou SQLite, Redis (opcional).
-- **NLP e tópicos:** pysentimiento, NLTK, scikit-learn.
-- **Front:** D3, módulos ES nativos, IBM Plex.
-
-## Estrutura
-
-```
-sismo/       configurações (settings, urls, asgi, celery)
-core/        marcas, textos e modo demonstração (popular_demo)
-sources/     coleta: Bluesky (Jetstream e busca), YouTube, cota
-analysis/    sentimento, métricas, tópicos e tendências
-alerts/      detector de crises, notificações, relatórios e simular
-realtime/    WebSocket (feed, métricas e crises ao vivo)
-api/         API REST
-dashboard/   telas do painel
-templates/   app/ (front atual) e legacy/ (front antigo, fora das rotas)
-static/      css/app, js/app (telas e componentes), vendor/d3
-tests/       testes automatizados (pytest)
-docs/        documentação
-```
-
-## Privacidade
-
-- Autores são guardados apenas como hash SHA-256 com salt (LGPD).
-- As chaves de API ficam no `.env`. Neste repositório o `.env` foi versionado de propósito, para o projeto rodar sem configuração. Em produção, mantenha-o fora do Git e troque as chaves.
+powershell -ExecutionPolicy Bypass -File scripts\empacotar_windows.ps1
